@@ -1,0 +1,89 @@
+{
+  "$schema": "https://acorn.sh/schemas/acorn-plugin.schema.json",
+  "id": "acorn-analytics",
+  "name": "Agent analytics",
+  "version": "1.0.0",
+  "baseline": "acorn-1",
+  "apiVersion": "5",
+  "node": "./dist/node.js",
+  "requires": {
+    "plugins": [
+      {
+        "id": "agents",
+        "version": "1"
+      }
+    ]
+  },
+  "permissions": {
+    "api": [],
+    "events": [
+      "plugin:agents:turn-facts"
+    ],
+    "node": {
+      "core": [],
+      "capabilities": [],
+      "secrets": false,
+      "exec": false,
+      "net": []
+    }
+  },
+  "contributions": {
+    "dataSources": [
+      {
+        "sourceId": "session-health",
+        "name": "Agent session health",
+        "singular": "Session",
+        "plural": "Sessions",
+        "identityScope": "Built from its inputs",
+        "handler": "/v1/p/acorn-analytics/source",
+        "icon": "activity",
+        "titlePointer": "/title",
+        "inputs": {
+          "totals": {
+            "source": "agents:session-totals",
+            "label": "Agent session totals"
+          }
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "needs-a-look",
+        "label": "Agent analytics",
+        "glyph": "activity",
+        "order": 700,
+        "items": "/v1/p/acorn-analytics/needs-a-look",
+        "workspaceScoped": true,
+        "onSelect": {
+          "verb": "openTask"
+        },
+        "emptyState": {
+          "message": "No sessions need a look this week."
+        },
+        "panels": {
+          "sources": [
+            "acorn-analytics:session-health",
+            "agents:turns",
+            "agents:session-totals",
+            "agents:usage-records"
+          ],
+          "max": 6
+        }
+      }
+    ],
+    "extensions": [
+      {
+        "id": "session-marks",
+        "point": "agents:session",
+        "label": "Agent analytics",
+        "items": "/v1/p/acorn-analytics/session-marks"
+      },
+      {
+        "id": "task-marks",
+        "point": "core:task",
+        "label": "Agent analytics",
+        "items": "/v1/p/acorn-analytics/task-marks"
+      }
+    ]
+  }
+}
