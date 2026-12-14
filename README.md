@@ -72,15 +72,12 @@ that.
 
 ## Build and install
 
-The SDK and the plugin types aren't on npm. From an Acorn checkout, pack them into an
-`acorn-packs` folder beside this one, where `PACKS` is that folder's absolute path:
+`acorn-plugin-sdk` and `acorn-plugin-types` aren't on npm, so `packs/` holds packed copies of
+both, at SDK 1.2.0. To move to a newer SDK, pack both from an Acorn checkout with
+`pnpm --filter acorn-plugin-sdk pack` and `pnpm --filter acorn-plugin-types pack`, replace the files in
+`packs/`, and update the file names in `package.json`. Then run `npm install`.
 
-```sh
-pnpm --filter acorn-plugin-sdk pack --pack-destination PACKS
-pnpm --filter acorn-plugin-types pack --pack-destination PACKS
-```
-
-Then, in this folder:
+To build it, in this folder:
 
 ```sh
 npm install
